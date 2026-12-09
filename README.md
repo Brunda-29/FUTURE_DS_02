@@ -1,21 +1,22 @@
-# Future Interns – Task 2
-# Customer Retention & Churn Analysis
+# Future Interns – Data Science & Analytics
+# Task 2: Customer Retention & Churn Analysis
 
 ## 1. Project Overview
 
-This project analyzes customer churn and retention patterns for a subscription-based telecommunications company using the IBM Telco Customer Churn dataset.
+This project focuses on analyzing customer retention and churn patterns using the IBM Telco Customer Churn dataset.
 
-The objective is to identify customer churn patterns, understand factors associated with customer loss, analyze customer tenure and lifetime value, and provide actionable recommendations to improve customer retention.
+The main objective is to identify customer segments with higher churn rates, understand factors associated with customer loss, analyze customer tenure and estimated lifetime value, and provide actionable business recommendations to improve customer retention.
 
 ## 2. Dataset Information
 
-- **Dataset:** IBM Telco Customer Churn
-- **Total Records:** 7,043 customers
-- **Total Columns:** 23 in the updated cleaned dataset
-- **Data Type:** Customer subscription and service information
+- **Dataset Name:** IBM Telco Customer Churn
+- **Total Customers:** 7,043
+- **Original Dataset Columns:** 21
+- **Updated Cleaned Dataset Columns:** 23
 - **Target Variable:** Churn
+- **Data Source:** Public IBM Telco Customer Churn sample dataset
 
-The dataset contains customer demographics, services, contract types, payment methods, monthly charges, total charges, tenure, and churn status.
+The dataset contains customer demographics, subscription details, internet services, payment methods, monthly charges, total charges, tenure, and churn status.
 
 ## 3. Tools and Technologies
 
@@ -29,17 +30,18 @@ The dataset contains customer demographics, services, contract types, payment me
 
 ## 4. Data Cleaning and Preparation
 
-The following preprocessing activities were performed:
+The following data preparation activities were performed:
 
-- Checked dataset structure and data types.
+- Loaded the dataset using Pandas.
+- Examined dataset structure and data types.
 - Checked missing values.
 - Converted `TotalCharges` into numeric format.
-- Handled 11 missing values created during numeric conversion by filling them with 0.
-- Checked duplicate records.
-- Created a `TenureGroup` column to group customers based on their tenure.
+- Handled 11 missing values generated during numeric conversion by filling them with 0.
+- Checked duplicate records; no duplicate rows were found.
+- Created a `TenureGroup` column to categorize customers based on their tenure.
 - Created an estimated customer lifetime value column.
 
-## 5. Key Performance Indicators
+## 5. Key Performance Indicators (KPIs)
 
 | Metric | Result |
 |---|---:|
@@ -49,15 +51,22 @@ The following preprocessing activities were performed:
 | Churn Rate | 26.54% |
 | Retention Rate | 73.46% |
 
+The company retained approximately 73.46% of its customers, while 26.54% of customers left.
+
 ## 6. Customer Churn Analysis
 
-Out of 7,043 customers, 1,869 customers have left the company, representing a churn rate of 26.54%.
+The dataset contains two customer groups:
 
-The remaining 5,174 customers are retained, representing a retention rate of 73.46%.
+- **Retained customers:** 5,174
+- **Churned customers:** 1,869
 
-## 7. Key Findings
+The overall churn rate is 26.54%.
 
-### Contract Type
+This indicates that customer retention is an important area for business improvement.
+
+## 7. Key Findings and Analysis
+
+### 7.1 Contract Type Analysis
 
 | Contract Type | Churn Rate |
 |---|---:|
@@ -65,9 +74,9 @@ The remaining 5,174 customers are retained, representing a retention rate of 73.
 | One year | 11.27% |
 | Two year | 2.83% |
 
-Month-to-month customers show the highest churn rate, while two-year contract customers show the lowest.
+**Insight:** Month-to-month customers have the highest churn rate, while two-year contract customers have the lowest.
 
-### Internet Service
+### 7.2 Internet Service Analysis
 
 | Internet Service | Churn Rate |
 |---|---:|
@@ -75,9 +84,9 @@ Month-to-month customers show the highest churn rate, while two-year contract cu
 | Fiber optic | 41.89% |
 | No internet | 7.40% |
 
-Fiber optic customers have the highest observed churn rate.
+**Insight:** Fiber optic customers show a higher churn rate compared with other internet service groups.
 
-### Payment Method
+### 7.3 Payment Method Analysis
 
 | Payment Method | Churn Rate |
 |---|---:|
@@ -86,65 +95,65 @@ Fiber optic customers have the highest observed churn rate.
 | Electronic check | 45.29% |
 | Mailed check | 19.11% |
 
-Electronic check users have the highest churn rate.
+**Insight:** Electronic check users have the highest observed churn rate.
 
-### Customer Tenure
+### 7.4 Customer Tenure Analysis
 
 | Customer Status | Average Tenure |
 |---|---:|
 | Retained | 37.57 months |
 | Churned | 17.98 months |
 
-Customers who leave the company generally have shorter tenure.
+**Insight:** Customers who leave the company generally have shorter tenure than retained customers.
 
-### Monthly Charges
+### 7.5 Monthly Charges Analysis
 
 | Customer Status | Average Monthly Charges |
 |---|---:|
 | Retained | 61.27 |
 | Churned | 74.44 |
 
-Churned customers have higher average monthly charges than retained customers.
+**Insight:** Churned customers have higher average monthly charges than retained customers.
 
-### Senior Citizen Analysis
+### 7.6 Senior Citizen Analysis
 
 | Customer Group | Churn Rate |
 |---|---:|
 | Non-senior citizens | 23.61% |
 | Senior citizens | 41.68% |
 
-Senior citizens show a higher observed churn rate.
+**Insight:** Senior citizen customers have a higher observed churn rate.
 
-### Partner Analysis
+### 7.7 Partner Analysis
 
 | Partner Status | Churn Rate |
 |---|---:|
 | No | 32.96% |
 | Yes | 19.66% |
 
-Customers without partners have a higher observed churn rate.
+**Insight:** Customers without partners show a higher observed churn rate.
 
-### Dependents Analysis
+### 7.8 Dependents Analysis
 
 | Dependents Status | Churn Rate |
 |---|---:|
 | No | 31.28% |
 | Yes | 15.45% |
 
-Customers without dependents have a higher observed churn rate.
+**Insight:** Customers without dependents show a higher observed churn rate.
 
-### Gender Analysis
+### 7.9 Gender Analysis
 
 | Gender | Churn Rate |
 |---|---:|
 | Female | 26.92% |
 | Male | 26.16% |
 
-Churn rates are relatively similar across genders.
+**Insight:** Churn rates are relatively similar across genders.
 
 ## 8. Customer Lifetime Value Analysis
 
-An estimated lifetime revenue measure was calculated using:
+A simplified estimated lifetime revenue measure was calculated using:
 
 **Estimated CLV = Monthly Charges × Tenure**
 
@@ -153,13 +162,13 @@ An estimated lifetime revenue measure was calculated using:
 | Retained | 2549.77 |
 | Churned | 1531.61 |
 
-Retained customers have a higher average estimated lifetime revenue than churned customers.
+**Insight:** Retained customers have higher average estimated lifetime revenue than churned customers.
 
-Note: This is a simplified revenue estimate, not a predictive customer lifetime value model or actual profit calculation.
+**Note:** This is a simplified revenue estimate. It is not a predictive customer lifetime value model and does not represent actual profit.
 
 ## 9. Tenure-Based Cohort Analysis
 
-Customers were grouped according to their tenure with the company.
+Customers were grouped according to their tenure with the company to understand how churn varies across different stages of the customer relationship.
 
 | Tenure Group | Retained (%) | Churned (%) |
 |---|---:|---:|
@@ -169,18 +178,18 @@ Customers were grouped according to their tenure with the company.
 | 49–60 Months | 85.58 | 14.42 |
 | 61–72 Months | 93.39 | 6.61 |
 
-### Key Insights
+### Key Observations
 
-- Customers with 0–12 months of tenure have the highest churn rate (47.44%).
-- Customers with 61–72 months of tenure have the lowest churn rate (6.61%).
+- Customers with 0–12 months of tenure have the highest churn rate of 47.44%.
+- Customers with 61–72 months of tenure have the lowest churn rate of 6.61%.
 - Churn rates decrease as customer tenure increases.
-- Early-stage customers require greater attention and retention support.
+- Early-stage customers require more attention and retention support.
 
-**Limitation:** The dataset does not contain customer signup dates. Therefore, traditional signup-month cohort analysis could not be performed. Tenure-based customer segmentation was used instead.
+**Data Limitation:** The dataset does not contain customer signup dates. Therefore, traditional signup-month cohort retention analysis could not be performed. Tenure-based customer segmentation was used instead.
 
-## 10. Visualizations
+## 10. Data Visualizations
 
-The following visualizations were created using Python:
+The following charts were created using Python:
 
 1. Customer churn and retention distribution.
 2. Churn by contract type.
@@ -192,49 +201,60 @@ The following visualizations were created using Python:
 8. Partner status churn analysis.
 9. Dependents churn analysis.
 10. Gender churn analysis.
-11. Estimated customer lifetime value.
-12. Churn rate by tenure group.
+11. Estimated customer lifetime value by churn status.
+12. Customer churn rate by tenure group.
+
+These visualizations help communicate important customer retention patterns.
 
 ## 11. Business Recommendations
 
 Based on the analysis, the following recommendations are proposed:
 
-1. **Improve Early Customer Retention:** Provide onboarding support and engagement programs for customers during their first year.
+### 1. Improve Early Customer Retention
+Provide onboarding assistance, regular follow-ups, and engagement programs for customers during their first year.
 
-2. **Promote Long-Term Contracts:** Encourage month-to-month customers to consider one-year or two-year plans through suitable benefits.
+### 2. Promote Long-Term Contracts
+Encourage month-to-month customers to consider one-year or two-year plans through suitable benefits and incentives.
 
-3. **Investigate Fiber Optic Churn:** Review service quality, customer support, and pricing concerns among fiber optic customers.
+### 3. Investigate Fiber Optic Churn
+Review service quality, pricing, and customer support concerns among fiber optic customers.
 
-4. **Improve Payment Experience:** Investigate why electronic check users show higher churn and encourage convenient automatic payment options.
+### 4. Improve Payment Experience
+Investigate the reasons behind higher churn among electronic check users and promote convenient payment options.
 
-5. **Special Retention Offers:** Develop suitable retention programs for senior citizen customers.
+### 5. Introduce Suitable Retention Offers
+Develop appropriate customer support and retention programs for senior citizen customers.
 
-6. **Review Monthly Charges:** Evaluate pricing concerns and offer suitable subscription plans.
+### 6. Review Monthly Charges
+Evaluate pricing concerns and provide suitable subscription plans based on customer requirements.
 
-7. **Build Customer Loyalty:** Introduce engagement and loyalty programs to strengthen long-term customer relationships.
+### 7. Strengthen Customer Loyalty
+Introduce engagement and loyalty programs to improve long-term customer relationships.
 
-These recommendations are based on observed patterns and should be tested before implementation.
+These recommendations are based on observed associations in the dataset. They do not establish that any individual factor directly causes churn.
 
 ## 12. Conclusion
 
 This project analyzed customer churn and retention patterns using the IBM Telco Customer Churn dataset.
 
-The analysis identified important patterns related to contract type, internet service, payment method, customer tenure, monthly charges, and customer demographics.
+The analysis identified important patterns related to contract type, internet service, payment methods, customer tenure, monthly charges, and customer demographics.
 
-The overall churn rate is 26.54%, and the tenure-based analysis highlights that customers in their first 12 months have the highest churn rate.
+The overall customer churn rate is 26.54%, while the retention rate is 73.46%.
 
-The findings can help the business identify customer segments that may need additional attention and develop data-driven customer retention strategies.
+The tenure-based analysis revealed that customers in their first 12 months have the highest churn rate at 47.44%. This highlights the importance of early customer engagement and retention strategies.
+
+The findings and recommendations can help businesses understand customer behavior, identify higher-risk customer segments, and make data-driven retention decisions.
 
 ## 13. Project Files
 
 - `Future_Interns_Task_2_Customer_Churn_Analysis.ipynb` – Google Colab analysis notebook.
 - `Cleaned_Telco_Churn.csv` – Cleaned customer dataset.
-- `Task2_Final_Report.md` – Project report.
+- `Task2_Final_Report.md` – Final project report.
 - `README.md` – Project documentation.
 
-## 14. Repository
+## 14. GitHub Repository
 
-GitHub: https://github.com/Brunda-29/FUTURE_DS_02
+**Repository:** https://github.com/Brunda-29/FUTURE_DS_02
 
 ---
 
